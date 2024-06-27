@@ -495,18 +495,18 @@ main .card span {
 
 }
 
-.experience .container .box:nth-child(1):before,
-.experience .container .box:nth-child(1):after {
+.experience .container .box:nth-child(1n):before,
+.experience .container .box:nth-child(1n):after {
     background: linear-gradient(315deg, #ffbc00, #ff0058)
 }
 
-.experience .container .box:nth-child(2):before,
-.experience .container .box:nth-child(2):after {
+.experience .container .box:nth-child(2n):before,
+.experience .container .box:nth-child(2n):after {
     background: linear-gradient(315deg, #03a9f4, #ff0058)
 }
 
-.experience .container .box:nth-child(3):before,
-.experience .container .box:nth-child(3):after {
+.experience .container .box:nth-child(3n):before,
+.experience .container .box:nth-child(3n):after {
     background: linear-gradient(315deg, #4dff03, #00d0ff);
 }
 
@@ -611,7 +611,8 @@ main .card span {
 }
 
 .experience .container .box .content h2 {
-    font-size: x-large;
+    font-size: larger;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     color: #fff;
     margin-bottom: 10px;
 }
@@ -622,6 +623,7 @@ main .card span {
     line-height: 1.4em;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     height: 70%;
 }
 
