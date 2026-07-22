@@ -1,123 +1,102 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import TextScramble from "../ui/TextScramble";
-import MagneticButton from "../ui/MagneticButton";
-import GradientBlob from "../ui/GradientBlob";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import gsap from "gsap";
 import { personalInfo } from "../../data/portfolio";
+import ProjectRibbon from "../ui/ProjectRibbon";
+import Marquee from "../ui/Marquee";
 
-const ScrollIndicator = () => (
-  <motion.div
-    className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-    animate={{ y: [0, 8, 0] }}
-    transition={{ duration: 2, repeat: Infinity }}
-  >
-    <span className="text-white/30 text-xs tracking-widest uppercase">Scroll</span>
-    <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
-      <rect x="1" y="1" width="18" height="28" rx="9" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-      <motion.circle
-        cx="10"
-        cy="10"
-        r="3"
-        fill="#00d4aa"
-        animate={{ cy: [8, 18, 8] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      />
-    </svg>
-  </motion.div>
-);
+const headline = ["WORK THAT", "BEGINS", "WITH", "STRATEGY."];
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 500], [0, 150]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const linesRef = useRef([]);
+
+  useEffect(() => {
+    const lines = linesRef.current.filter(Boolean);
+    if (!lines.length) return;
+
+    gsap.fromTo(
+      lines,
+      { yPercent: 110 },
+      {
+        yPercent: 0,
+        duration: 1.1,
+        stagger: 0.12,
+        ease: "power3.out",
+        delay: 0.2,
+      }
+    );
+  }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background blobs */}
-      <GradientBlob
-        className="-top-40 -left-40"
-        color1="#00d4aa"
-        color2="#00b894"
-        size={600}
-      />
-      <GradientBlob
-        className="-bottom-40 -right-40"
-        color1="#7c3aed"
-        color2="#f472b6"
-        size={500}
-      />
-
-      <motion.div
-        style={{ y, opacity }}
-        className="relative z-10 text-center px-6 max-w-5xl mx-auto"
-      >
-        {/* Availability badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-8"
-        >
-          <span className="w-2 h-2 bg-accent rounded-full animate-pulse" />
-          <span className="text-sm text-white/70">{personalInfo.availability}</span>
-        </motion.div>
-
-        {/* Main heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-        >
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-4">
-            <TextScramble text="BHUWAN" tag="h1" className="gradient-text" />
+    <section className="relative min-h-[100svh] flex flex-col justify-end md:justify-center pt-28 pb-24 md:pb-16 px-6 md:px-10 lg:px-16 overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-end lg:items-center max-w-[1400px] mx-auto w-full">
+        {/* Copy */}
+        <div className="lg:col-span-5 relative z-10">
+          <h1 className="font-display font-extrabold uppercase leading-[0.92] tracking-[-0.02em] text-[clamp(2.6rem,7vw,5.5rem)] text-primary">
+            {headline.map((word, i) => (
+              <span
+                key={word}
+                className={`reveal-line block ${i === 2 ? "pl-[18%] md:pl-[22%]" : ""} ${
+                  i === 1 ? "pl-[4%]" : ""
+                }`}
+              >
+                <span ref={(el) => (linesRef.current[i] = el)}>{word}</span>
+              </span>
+            ))}
           </h1>
+
           <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.7 }}
+            className="mt-8 max-w-sm text-[0.7rem] md:text-xs tracking-[0.12em] uppercase leading-relaxed text-secondary"
+          >
+            {personalInfo.title}. {personalInfo.pitch}
+          </motion.p>
+
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="text-xl md:text-2xl text-white/50 font-light"
+            transition={{ delay: 1.1, duration: 0.6 }}
+            className="mt-10 flex flex-wrap gap-6"
           >
-            {personalInfo.title}
-          </motion.p>
-        </motion.div>
+            <Link to="/work" className="cta-bracket">
+              [ Explore Work ]
+            </Link>
+            <a href="#contact" className="cta-bracket">
+              [ Start a Project ]
+            </a>
+          </motion.div>
+        </div>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1 }}
-          className="mt-8 text-white/40 max-w-lg mx-auto text-base leading-relaxed"
-        >
-          I build end-to-end digital products with modern technologies.
-          Clean code, sharp UI, real impact.
-        </motion.p>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2 }}
-          className="mt-10 flex items-center justify-center gap-4"
-        >
-          <MagneticButton
-            href="#contact"
-            className="px-8 py-4 bg-accent text-[#0a0a0a] rounded-xl font-semibold inline-flex items-center gap-2"
+        {/* Visual */}
+        <div className="lg:col-span-7 relative min-h-[380px] md:min-h-[520px]">
+          <motion.div
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 flex items-end justify-center lg:justify-end"
           >
-            Get in touch
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </MagneticButton>
-          <MagneticButton
-            href="#projects"
-            className="px-8 py-4 glass text-white rounded-xl font-semibold"
-          >
-            View work
-          </MagneticButton>
-        </motion.div>
-      </motion.div>
+            <div className="relative w-full max-w-md lg:max-w-lg xl:max-w-xl h-[420px] md:h-[560px]">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--color-mist)_0%,transparent_70%)] opacity-80" />
+              <img
+                src={personalInfo.portrait}
+                alt={`${personalInfo.fullName} portrait placeholder`}
+                className="relative z-[1] w-full h-full object-cover object-top mix-blend-lighten opacity-90"
+              />
+              <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-r from-bg via-transparent to-transparent opacity-40" />
+              <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-t from-bg via-transparent to-transparent opacity-60" />
+            </div>
+          </motion.div>
 
-      <ScrollIndicator />
+          <div className="absolute inset-x-0 bottom-[12%] md:bottom-[18%] z-[3] h-48 md:h-56">
+            <ProjectRibbon />
+          </div>
+        </div>
+      </div>
+
+      <Marquee />
     </section>
   );
 }
