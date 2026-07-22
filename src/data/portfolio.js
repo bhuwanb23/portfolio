@@ -11,7 +11,7 @@ export const personalInfo = {
     "I am a systems-oriented builder focused on practical AI platforms, autonomous agents, and scalable software architectures. My work spans AI agents, computer vision, supply chain intelligence, smart mobility, and developer productivity tools — often designed as full ecosystems rather than single applications. I prioritize real-world constraints over theoretical demos, explainability and modularity, and tools that empower builders, founders, and teams.",
   availability: "Available for work",
   resumeUrl: "#",
-  portrait: "/images/portrait.jpg",
+  portrait: "/images/portrait.svg",
   github: "https://github.com/bhuwanb23",
 };
 
