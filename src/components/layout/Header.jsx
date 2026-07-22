@@ -13,8 +13,9 @@ export default function Header() {
     }`;
 
   const renderNavItem = (link, onClick) => {
-    if (link.type === "hash") {
-      const to = location.pathname === "/" ? link.href.replace("/", "") || "/#about" : link.href;
+    if (link.type === "hash" || link.type === "hash-work") {
+      const hash = link.type === "hash-work" ? "work" : "about";
+      const to = location.pathname === "/" ? `#${hash}` : `/#${hash}`;
       return (
         <Link
           key={link.name}
@@ -28,7 +29,7 @@ export default function Header() {
     }
 
     return (
-      <NavLink key={link.name} to={link.href} onClick={onClick} className={linkClass}>
+      <NavLink key={link.name} to={link.href} end={false} onClick={onClick} className={linkClass}>
         {link.name}
       </NavLink>
     );

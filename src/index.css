@@ -133,3 +133,19 @@ h6 {
   outline: 1px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+/* Mobile ribbon: hide scrollbar but keep scroll */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Display type safety on narrow screens */
+.font-display {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

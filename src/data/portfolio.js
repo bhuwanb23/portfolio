@@ -205,7 +205,7 @@ export const marqueeItems = [
 export const navLinks = [
   { name: "About", href: "/#about", type: "hash" },
   { name: "Work", href: "/work", type: "route" },
-  { name: "Case Studies", href: "/work", type: "route" },
+  { name: "Case Studies", href: "/#work", type: "hash-work" },
 ];
 
 export function getProjectBySlug(slug) {
