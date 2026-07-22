@@ -1,7 +1,5 @@
-import { motion } from "framer-motion";
 import AnimatedSection from "../AnimatedSection";
 import { experience } from "../../data/portfolio";
-import { Briefcase } from "lucide-react";
 
 export default function Experience() {
   return (
