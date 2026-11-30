@@ -60,13 +60,16 @@ function Card({ p, i, n, progress, lg }: { p: Project; i: number; n: number; pro
                 <p className="label mt-2">{p.metric.label}</p>
               </div>
               <Magnetic strength={0.25}>
-                <button
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
                   data-hover
                   className="group flex items-center gap-3 rounded-full border border-line-strong py-2 pl-6 pr-2 text-[0.9rem] font-semibold transition-colors hover:border-fg hover:bg-fg hover:text-bg"
                 >
-                  Case study
+                  View source
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-ink transition-transform duration-500 group-hover:rotate-45">↗</span>
-                </button>
+                </a>
               </Magnetic>
             </div>
           </div>
@@ -109,7 +112,7 @@ export default function Work() {
           <div>
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-12 bg-accent" />
-              <span className="label !text-fg">Selected work · 2023 — 2025</span>
+              <span className="label !text-fg">Selected work · 2026</span>
             </div>
             <SplitReveal
               text="Projects that *moved* | the needle."
@@ -117,7 +120,7 @@ export default function Work() {
             />
           </div>
           <p className="max-w-xs text-muted md:mb-3">
-            A handful of recent collaborations — from zero-to-one launches to platforms serving millions.
+            A handful of open-source builds — from health records and hybrid AI to privacy layers and GPU tooling.
           </p>
         </div>
 

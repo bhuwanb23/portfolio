@@ -45,7 +45,7 @@ export function DashboardMock() {
           <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
           <i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <div className="mx-auto h-5 w-44 rounded-md bg-surface-2 text-center text-[0.6rem] leading-5 text-muted">app.lumen.io/overview</div>
+          <div className="mx-auto h-5 w-44 rounded-md bg-surface-2 text-center text-[0.6rem] leading-5 text-muted">continua · today queue</div>
         </div>
         <div className="flex">
           <div className="hidden w-14 flex-col items-center gap-3 border-r border-line py-4 sm:flex">
@@ -56,10 +56,10 @@ export function DashboardMock() {
           <div className="flex-1 p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[0.62rem] uppercase tracking-widest text-muted">Realtime events</p>
-                <p className="font-display text-2xl font-semibold tracking-tight">2,481,930</p>
+                <p className="text-[0.62rem] uppercase tracking-widest text-muted">Verified gaps</p>
+                <p className="font-display text-2xl font-semibold tracking-tight">42</p>
               </div>
-              <span className="rounded-full bg-[#2fd27a]/15 px-2.5 py-1 text-[0.65rem] font-semibold text-[#2fd27a]">▲ 24.8%</span>
+              <span className="rounded-full bg-[#2fd27a]/15 px-2.5 py-1 text-[0.65rem] font-semibold text-[#2fd27a]">100% grounded</span>
             </div>
 
             <svg ref={ref} viewBox="0 0 400 130" className="mt-3 w-full overflow-visible">
@@ -97,9 +97,9 @@ export function DashboardMock() {
 
             <div className="mt-4 grid grid-cols-3 gap-2">
               {[
-                ["Latency", "38ms"],
-                ["Uptime", "99.99%"],
-                ["Errors", "0.02%"],
+                ["Patients", "80"],
+                ["Gaps", "42"],
+                ["Grounded", "100%"],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-xl bg-surface-2 p-2.5">
                   <p className="text-[0.55rem] uppercase tracking-widest text-muted">{k}</p>
@@ -142,22 +142,22 @@ function Phone({ children, className = "", style }: { children: ReactNode; class
 
 export function MobileMock() {
   const txs = [
-    ["Spotify", "−$9.99", "#1db954"],
-    ["Salary · Orbit", "+$4,200", "#2fd27a"],
-    ["Uber", "−$18.40", "#111"],
+    ["Scam call", "Blocked", "#ff8a5b"],
+    ["Phish link", "Flagged", "#e0477a"],
+    ["Drill #3", "Resilient", "#13c4a3"],
   ];
   return (
     <div className="flex h-full w-full items-center justify-center gap-0 p-6">
       <Phone className="-mr-10 mt-16 hidden rotate-[-6deg] sm:block" style={{ transform: "translateZ(10px) rotate(-6deg)" }}>
         <div className="flex h-full flex-col p-4 pt-9">
-          <p className="text-[0.6rem] uppercase tracking-widest text-muted">Cards</p>
+          <p className="text-[0.6rem] uppercase tracking-widest text-muted">Guardian</p>
           <div className="mt-3 h-24 rounded-2xl bg-gradient-to-br from-accent-2 to-[#1b1550] p-3 text-white">
-            <p className="text-[0.55rem] opacity-70">Orbit Black</p>
-            <p className="mt-6 text-[0.65rem] tracking-widest">•••• 4291</p>
+            <p className="text-[0.55rem] opacity-70">Mirage Shield</p>
+            <p className="mt-6 text-[0.65rem] tracking-widest">LIVE PROTECTION</p>
           </div>
           <div className="mt-3 h-24 rounded-2xl bg-gradient-to-br from-[#ff8a5b] to-[#ff3d6e] p-3 text-white">
-            <p className="text-[0.55rem] opacity-70">Virtual</p>
-            <p className="mt-6 text-[0.65rem] tracking-widest">•••• 0817</p>
+            <p className="text-[0.55rem] opacity-70">Watchlist</p>
+            <p className="mt-6 text-[0.65rem] tracking-widest">3 SERVICES</p>
           </div>
           <div className="mt-3 h-3 w-24 rounded bg-surface-2" />
           <div className="mt-2 h-3 w-32 rounded bg-surface-2" />
@@ -168,11 +168,11 @@ export function MobileMock() {
         <div className="flex h-full flex-col p-4 pt-9">
           <div className="flex items-center justify-between">
             <span className="h-7 w-7 rounded-full bg-gradient-to-br from-accent-2 to-[#ff8a5b]" />
-            <span className="text-[0.6rem] uppercase tracking-widest text-muted">Orbit</span>
+            <span className="text-[0.6rem] uppercase tracking-widest text-muted">Mirage</span>
             <span className="h-7 w-7 rounded-full bg-surface-2" />
           </div>
-          <p className="mt-5 text-[0.62rem] text-muted">Total balance</p>
-          <p className="font-display text-[1.7rem] font-semibold leading-none tracking-tight">$12,480<span className="text-muted">.32</span></p>
+          <p className="mt-5 text-[0.62rem] text-muted">Resilience score</p>
+          <p className="font-display text-[1.7rem] font-semibold leading-none tracking-tight">67<span className="text-muted">/100</span></p>
           <svg viewBox="0 0 120 40" className="mt-3 w-full">
             <motion.path
               d="M0 30 C10 28 15 14 28 18 S45 34 58 22 S78 4 92 12 S108 8 120 3"
@@ -181,7 +181,7 @@ export function MobileMock() {
             />
           </svg>
           <div className="mt-3 flex gap-2">
-            {["Send", "Request", "Swap"].map((a, i) => (
+            {["Drill", "Scan", "Report"].map((a, i) => (
               <span key={a} className={`flex-1 rounded-full py-1.5 text-center text-[0.58rem] font-semibold ${i === 0 ? "bg-fg text-bg" : "bg-surface-2"}`}>{a}</span>
             ))}
           </div>
@@ -236,26 +236,26 @@ export function AIMock() {
         <div className="p-4">
           <div className="mb-3 flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#13c4a3]" />
-            <span className="text-[0.65rem] font-semibold">Agent · support-triage</span>
+            <span className="text-[0.65rem] font-semibold">Pipeline · evidence check</span>
             <span className="ml-auto rounded-md bg-surface-2 px-1.5 py-0.5 text-[0.55rem] text-muted">v14</span>
           </div>
           <motion.div
             initial={{ opacity: 0, y: 12 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }}
             className="ml-auto w-[80%] rounded-2xl rounded-br-sm bg-fg p-3 text-[0.7rem] leading-snug text-bg"
           >
-            Summarise open P1 tickets and draft replies for the top three.
+            Verify these three handoffs and show the evidence for each.
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}} transition={{ delay: 0.9 }}
             className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-1 text-[0.58rem] text-muted"
           >
-            <span className="text-[#2fd27a]">✓</span> tool: search_tickets · 128 results · 340ms
+            <span className="text-[#2fd27a]">✓</span> tool: evidence_probe · deterministic checks
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 12 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1.3 }}
             className="mt-3 w-[88%] rounded-2xl rounded-bl-sm bg-surface-2 p-3 text-[0.7rem] leading-snug"
           >
-            <Typewriter active={inView} text="Found 3 critical issues — billing sync failure (14 accounts), SSO timeout, and webhook retries. Drafting responses now…" />
+            <Typewriter active={inView} text="Two claims are supported by source evidence. One is unresolved — escalating to the cloud judge with the probes attached…" />
           </motion.div>
           <div className="mt-4 flex items-center gap-2 rounded-xl border border-line-strong px-3 py-2">
             <span className="flex-1 text-[0.65rem] text-muted">Ask anything…</span>
@@ -280,8 +280,8 @@ export function AIMock() {
             ))}
           </div>
           <div className="mt-5 rounded-xl bg-surface p-2.5">
-            <p className="text-[0.55rem] uppercase tracking-widest text-muted">Eval pass-rate</p>
-            <p className="font-display text-xl font-semibold text-[#13c4a3]">96.4%</p>
+            <p className="text-[0.55rem] uppercase tracking-widest text-muted">Verification suite</p>
+            <p className="font-display text-xl font-semibold text-[#13c4a3]">PASS</p>
           </div>
         </div>
       </div>
@@ -310,7 +310,7 @@ export function CommerceMock() {
             <div className="relative h-32 w-24 overflow-hidden rounded-[1.2rem] rounded-t-lg border border-white/30 bg-gradient-to-br from-[#ffe2b8]/80 via-[#ff9a5b]/80 to-[#c4451a]/90 shadow-[0_20px_40px_-10px_rgba(255,91,36,0.5)]">
               <span className="absolute left-2 top-2 h-24 w-2 rounded-full bg-white/50 blur-[1px]" />
               <div className="absolute inset-x-3 top-12 rounded-sm border border-white/50 bg-white/20 py-1.5 text-center text-[0.45rem] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-                Atelier<br />Nº 04
+                Prototype<br />Nº 04
               </div>
             </div>
           </motion.div>

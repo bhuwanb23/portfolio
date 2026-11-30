@@ -5,7 +5,7 @@ import Counter from "./ui/Counter";
 import SplitReveal from "./ui/SplitReveal";
 
 const paragraph =
-  "I’m a design-minded engineer who believes software should feel as good as it works. For eight years I’ve partnered with founders and product teams to turn fuzzy ideas into fast, accessible, unforgettable experiences — obsessing over every frame, every millisecond, and every detail in between.";
+  "I’m a design-minded engineer who believes software should feel as good as it works. I build in the open — health records, hybrid AI, privacy infrastructure and GPU tooling — obsessing over every frame, every millisecond, and every detail in between.";
 
 function Word({ word, range, progress, accent }: { word: string; range: [number, number]; progress: MotionValue<number>; accent: boolean }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -18,7 +18,7 @@ function Word({ word, range, progress, accent }: { word: string; range: [number,
   );
 }
 
-const accents = new Set(["design-minded", "engineer", "unforgettable"]);
+const accents = new Set(["design-minded", "engineer", "open"]);
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
@@ -66,10 +66,10 @@ export default function About() {
         <div className="mt-24 grid gap-10 md:mt-32 md:grid-cols-12">
           <div className="md:col-span-4">
             <SplitReveal
-              text="Recognition & *press*"
+              text="Recognition & *results*"
               className="font-display text-4xl font-semibold leading-[1] tracking-[-0.04em] md:text-5xl [&_.serif-i]:text-[1.08em]"
             />
-            <p className="mt-5 max-w-xs text-muted">Work that’s been celebrated by the communities that define the craft of the web.</p>
+            <p className="mt-5 max-w-xs text-muted">Hackathon outcomes and benchmarks that hold up when you look under the hood.</p>
           </div>
           <ul className="md:col-span-8">
             {awards.map((a, i) => (

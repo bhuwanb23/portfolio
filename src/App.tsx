@@ -12,7 +12,6 @@ import About from "./components/About";
 import Services from "./components/Services";
 import Bento from "./components/Bento";
 import Experience from "./components/Experience";
-import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -21,7 +20,7 @@ export default function App() {
   const done = useCallback(() => setLoading(false), []);
 
   useEffect(() => {
-    document.title = "Alex Rivera — Product Engineer & Design Engineer";
+    document.title = "Bhuwan B — Full-stack Developer & AI/ML Engineer";
     initLenis();
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -58,7 +57,6 @@ export default function App() {
           <Services />
           <Bento />
           <Experience />
-          <Testimonials />
           <Contact />
         </main>
         <Footer />

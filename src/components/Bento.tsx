@@ -44,8 +44,8 @@ function Heatmap() {
         <div>
           <p className="label">Open source & shipping</p>
           <p className="font-display mt-2 text-5xl font-semibold leading-none tracking-[-0.05em] md:text-6xl">
-            <Counter to={2847} duration={2.6} />
-            <span className="serif-i ml-3 text-2xl text-muted md:text-3xl">contributions</span>
+            <Counter to={353} duration={2.6} />
+            <span className="serif-i ml-3 text-2xl text-muted md:text-3xl">active days</span>
           </p>
         </div>
         <span className="hidden rounded-full border border-line-strong px-3 py-1.5 text-[0.75rem] font-medium sm:block">Last 12 months</span>
@@ -78,15 +78,15 @@ function Heatmap() {
 
 function Vitals() {
   const v = [
-    { k: "LCP", val: "0.8s", w: 92 },
-    { k: "INP", val: "48ms", w: 88 },
-    { k: "CLS", val: "0.00", w: 100 },
-    { k: "TTFB", val: "42ms", w: 96 },
+    { k: "LCP", val: "<1s", w: 88 },
+    { k: "INP", val: "<100ms", w: 84 },
+    { k: "CLS", val: "0.00", w: 96 },
+    { k: "Bundle", val: "1 file", w: 92 },
   ];
   return (
     <Cell className="lg:col-span-4" delay={0.1}>
       <div className="flex h-full flex-col">
-        <p className="label">Core Web Vitals</p>
+        <p className="label">Build targets</p>
         <p className="serif-i mt-2 text-3xl leading-tight md:text-4xl">Fast is a <span className="text-accent">feature.</span></p>
         <div className="mt-auto space-y-4 pt-8">
           {v.map((m, i) => (
@@ -113,8 +113,8 @@ function Vitals() {
 }
 
 const rings = [
-  { r: 82, dur: 26, items: ["TS", "Rx", "Go"] },
-  { r: 138, dur: 40, items: ["Nx", "GL", "Rs", "PG", "Sw"] },
+  { r: 82, dur: 26, items: ["TS", "Py", "Go"] },
+  { r: 138, dur: 40, items: ["Nx", "Rs", "PG", "Rd", "Fd"] },
 ];
 function Orbit() {
   return (
@@ -123,7 +123,7 @@ function Orbit() {
         <p className="label">Daily toolkit</p>
         <div className="relative mt-2 flex flex-1 items-center justify-center">
           <div className="absolute flex h-16 w-16 items-center justify-center rounded-full bg-fg text-bg">
-            <span className="font-display text-lg font-bold">AR</span>
+            <span className="font-display text-lg font-bold">BB</span>
           </div>
           {rings.map((ring, ri) => (
             <div key={ri}>
@@ -201,8 +201,8 @@ function Playing() {
           <div className="absolute h-3 w-3 rounded-full bg-bg" />
         </div>
         <div className="mt-auto">
-          <p className="font-display text-lg font-semibold tracking-tight">Focus Hours</p>
-          <p className="text-sm text-muted">Deep work · Ambient</p>
+          <p className="font-display text-lg font-semibold tracking-tight">Deep work</p>
+          <p className="text-sm text-muted">RAG · Privacy · Systems</p>
         </div>
       </div>
     </Cell>

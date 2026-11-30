@@ -100,22 +100,22 @@ export default function Hero({ ready }: { ready: boolean }) {
       >
         <div className="glass w-64 rounded-3xl p-5 shadow-[var(--shadow)] [animation:float-y_7s_ease-in-out_infinite]">
           <div className="flex items-center justify-between">
-            <span className="label">Now building</span>
+            <span className="label">Latest result</span>
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 rounded-full bg-accent [animation:pulse-ring_2s_ease-out_infinite]" />
               <span className="relative h-2 w-2 rounded-full bg-accent" />
             </span>
           </div>
-          <p className="font-display mt-3 text-xl font-semibold leading-tight tracking-tight">Sage Studio v2 — agent evals & live traces</p>
+          <p className="font-display mt-3 text-xl font-semibold leading-tight tracking-tight">Apertus 8B — Swiss Voices, Track 1B</p>
           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line-strong">
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
               initial={{ width: 0 }}
-              animate={ready ? { width: "72%" } : {}}
+              animate={ready ? { width: "86.7%" } : {}}
               transition={{ delay: 1.8, duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
             />
           </div>
-          <div className="label mt-2 flex justify-between"><span>Progress</span><span>72%</span></div>
+          <div className="label mt-2 flex justify-between"><span>With BM25 retrieval</span><span>86.7%</span></div>
         </div>
       </motion.div>
 
@@ -137,11 +137,11 @@ export default function Hero({ ready }: { ready: boolean }) {
               transition={{ delay: 2, duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
               transform="rotate(-90 23 23)"
             />
-            <text x="23" y="27" textAnchor="middle" className="fill-fg" style={{ fontSize: 12, fontWeight: 700 }}>100</text>
+            <text x="23" y="27" textAnchor="middle" className="fill-fg" style={{ fontSize: 12, fontWeight: 700 }}>68</text>
           </svg>
           <div>
-            <p className="font-display text-sm font-semibold leading-none">Perfect score</p>
-            <p className="label mt-1.5 !text-[0.62rem]">Lighthouse · Mobile</p>
+            <p className="font-display text-sm font-semibold leading-none">Security tests</p>
+            <p className="label mt-1.5 !text-[0.62rem]">ChronosDB · behavioral</p>
           </div>
         </div>
       </motion.div>
@@ -158,7 +158,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             <span className="absolute inset-0 rounded-full bg-[#2fd27a] [animation:pulse-ring_2s_ease-out_infinite]" />
             <span className="relative h-2.5 w-2.5 rounded-full bg-[#2fd27a]" />
           </span>
-          <span className="text-[0.82rem] font-medium">Available for select projects · Q3 2026</span>
+          <span className="text-[0.82rem] font-medium">Building in public · India</span>
         </motion.div>
 
         <SplitReveal
@@ -182,7 +182,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               {profile.name} — <RoleTicker />
             </p>
             <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-muted">
-              {profile.tagline} Eight years bridging design and engineering for startups and global brands — obsessed with performance, motion and the details nobody asks for.
+              {profile.tagline} Obsessed with performance, motion and the details nobody asks for — from health records to privacy infrastructure.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic>

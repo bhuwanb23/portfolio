@@ -3,20 +3,17 @@
 // ──────────────────────────────────────────────
 
 export const profile = {
-  name: "Alex Rivera",
-  first: "Alex",
-  handle: "alexrivera",
-  email: "hello@alexrivera.dev",
-  location: "Lisbon, Portugal",
-  timezone: "Europe/Lisbon",
-  roles: ["Product Engineer", "Interface Craftsman", "Systems Thinker", "Design Engineer"],
+  name: "Bhuwan B",
+  first: "Bhuwan",
+  handle: "bhuwanb23",
+  email: "bhuwanseervi4567@gmail.com",
+  location: "India",
+  timezone: "Asia/Kolkata",
+  roles: ["Full-stack Developer", "AI / ML Engineer", "Programmer", "Open-source Builder"],
   tagline: "I design and engineer digital products that feel inevitable.",
   socials: [
-    { label: "GitHub", href: "https://github.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "X / Twitter", href: "https://x.com" },
-    { label: "Dribbble", href: "https://dribbble.com" },
-    { label: "Read.cv", href: "https://read.cv" },
+    { label: "GitHub", href: "https://github.com/bhuwanb23" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/bhuwanb23/" },
   ],
 };
 
@@ -29,25 +26,25 @@ export const nav = [
 ];
 
 export const stats = [
-  { value: 8, suffix: "+", label: "Years shipping" },
-  { value: 60, suffix: "+", label: "Products launched" },
-  { value: 12, suffix: "M", label: "Users reached" },
-  { value: 100, suffix: "", label: "Lighthouse score" },
+  { value: 60, suffix: "+", label: "Public repositories" },
+  { value: 10, suffix: "", label: "Languages in play" },
+  { value: 353, suffix: "", label: "Active days this year" },
+  { value: 2, suffix: "", label: "Hackathon milestones" },
 ];
 
 export const stack = [
   "TypeScript",
   "React",
   "Next.js",
+  "Python",
+  "FastAPI",
   "Node",
-  "WebGL",
   "Rust",
-  "GraphQL",
+  "Go",
   "PostgreSQL",
-  "Swift",
-  "Figma",
-  "AWS",
-  "Tailwind",
+  "Redis",
+  "Docker",
+  "Firebase",
 ];
 
 export type Project = {
@@ -62,145 +59,157 @@ export type Project = {
   tags: string[];
   metric: { value: string; label: string };
   hue: [string, string];
+  href: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "lumen",
+    id: "continua",
     index: "01",
-    title: "Lumen Analytics",
+    title: "Continua",
     kind: "dashboard",
-    category: "SaaS · Data Platform",
-    year: "2025",
-    client: "Lumen Labs",
+    category: "Healthcare · Records",
+    year: "2026",
+    client: "Open source",
     blurb:
-      "A real-time analytics suite that turns billions of events into decisions. Custom charting engine rendering 1M points at 120fps.",
-    tags: ["Next.js", "WebGL", "ClickHouse", "tRPC"],
-    metric: { value: "3.4×", label: "faster insights" },
+      "Fragmented health records become one source-linked patient journey. Every candidate gap has to clear an evidence gate before a coordinator ever sees it.",
+    tags: ["Next.js", "TypeScript", "Node", "Healthcare"],
+    metric: { value: "42", label: "verified gaps" },
     hue: ["#ff5b24", "#ffb36b"],
+    href: "https://github.com/bhuwanb23/Continua",
   },
   {
-    id: "orbit",
+    id: "proofline",
     index: "02",
-    title: "Orbit Wallet",
-    kind: "mobile",
-    category: "Fintech · iOS & Android",
-    year: "2024",
-    client: "Orbit Finance",
-    blurb:
-      "A borderless money app with delightful micro-interactions, biometric flows and a native-feeling gesture system.",
-    tags: ["React Native", "Swift", "Reanimated", "Plaid"],
-    metric: { value: "1.2M", label: "downloads in 6 mo." },
-    hue: ["#6a5cff", "#b49bff"],
-  },
-  {
-    id: "sage",
-    index: "03",
-    title: "Sage AI Studio",
+    title: "Proofline",
     kind: "ai",
-    category: "AI · Developer Tools",
-    year: "2025",
-    client: "Sage Intelligence",
+    category: "AI · Hybrid inference",
+    year: "2026",
+    client: "Open source",
     blurb:
-      "A conversational workspace where teams build, evaluate and ship LLM agents. Streaming UI, tool-calling and live traces.",
-    tags: ["React", "Rust", "WebSockets", "Postgres"],
-    metric: { value: "42k", label: "agents deployed" },
+      "A fact-checker for developer handoffs — Gemini Nano on device, deterministic evidence probes, then cloud judgment only where it is actually needed.",
+    tags: ["TypeScript", "Gemini Nano", "Firebase", "Rust"],
+    metric: { value: "742", label: "tests verified" },
     hue: ["#13c4a3", "#8ff0d6"],
+    href: "https://github.com/bhuwanb23/proofline",
   },
   {
-    id: "atelier",
-    index: "04",
-    title: "Atelier Commerce",
-    kind: "commerce",
-    category: "E-commerce · Headless",
-    year: "2023",
-    client: "Atelier Maison",
+    id: "mirage",
+    index: "03",
+    title: "Mirage",
+    kind: "mobile",
+    category: "Safety · Consumer AI",
+    year: "2026",
+    client: "Open source",
     blurb:
-      "A luxury storefront with cinematic product storytelling, instant search and a checkout converting 38% higher.",
-    tags: ["Hydrogen", "Shopify", "Three.js", "Stripe"],
-    metric: { value: "+38%", label: "conversion lift" },
+      "The scam vaccine. Personalized fire drills, a Resilience Score and a live guardian — three deployable services sharing one analysis engine.",
+    tags: ["Python", "FastAPI", "Next.js", "Telegram"],
+    metric: { value: "3", label: "deployable services" },
+    hue: ["#6a5cff", "#b49bff"],
+    href: "https://github.com/bhuwanb23/mirage",
+  },
+  {
+    id: "phantom-key",
+    index: "04",
+    title: "Phantom Key",
+    kind: "ai",
+    category: "Privacy · Cryptography",
+    year: "2026",
+    client: "Open source",
+    blurb:
+      "A Rust privacy proxy for LLM workloads. Ristretto255 handles, ChaCha20-Poly1305 encryption and a hash-chained audit ledger — verified against six attack scenarios.",
+    tags: ["Rust", "Cryptography", "Audit", "LLM"],
+    metric: { value: "6", label: "attack scenarios tested" },
     hue: ["#f2b705", "#ff8a5b"],
+    href: "https://github.com/bhuwanb23/phantom_key",
+  },
+  {
+    id: "shipyard",
+    index: "05",
+    title: "Shipyard",
+    kind: "dashboard",
+    category: "Infrastructure · Go",
+    year: "2026",
+    client: "Open source",
+    blurb:
+      "A control plane for LLM inference across GPUs — routing, scheduling, reliability and cost telemetry sitting between coding agents and their models.",
+    tags: ["Go", "PostgreSQL", "Redis", "Prometheus"],
+    metric: { value: "3", label: "control-plane layers" },
+    hue: ["#2f80ed", "#9dc7ff"],
+    href: "https://github.com/bhuwanb23/shipyard",
+  },
+  {
+    id: "apertus",
+    index: "06",
+    title: "Apertus",
+    kind: "ai",
+    category: "Benchmark · Retrieval",
+    year: "2026",
+    client: "Hack Apertus · Track 1B",
+    blurb:
+      "An open Swiss-knowledge benchmark. Pure-Python BM25 retrieval lifted Apertus 8B from 51.1% to 86.7% on a held-out 90-question test set.",
+    tags: ["Python", "BM25", "RAG", "Benchmark"],
+    metric: { value: "+35.6", label: "points with retrieval" },
+    hue: ["#e0477a", "#ffa8c4"],
+    href: "https://github.com/bhuwanb23/apertus",
   },
 ];
 
 export const services = [
   {
     n: "01",
-    title: "Product Engineering",
-    desc: "End-to-end builds — from zero-to-one MVPs to scaling mature platforms. Architecture, APIs, data and deploys, owned by one pair of hands.",
-    items: ["Full-stack web apps", "API & systems design", "Cloud infrastructure", "Performance engineering"],
+    title: "Full-stack Engineering",
+    desc: "From first commit to production — typed frontends, durable APIs and the unglamorous plumbing that makes a product hold together.",
+    items: ["Next.js & TypeScript", "Python & FastAPI", "PostgreSQL & Redis", "Docker & CI"],
   },
   {
     n: "02",
-    title: "Interface & Motion",
-    desc: "Interfaces with taste. Pixel-exact implementation, physics-based motion and accessibility baked in from the first commit.",
-    items: ["Design systems", "Micro-interactions", "WebGL & creative coding", "Accessibility (WCAG AA)"],
+    title: "AI & Retrieval",
+    desc: "Turning models into something people can trust — retrieval pipelines, hybrid on-device inference and evaluation that tells the truth.",
+    items: ["RAG pipelines", "On-device / hybrid AI", "Evaluation harnesses", "LLM product design"],
   },
   {
     n: "03",
-    title: "AI Experiences",
-    desc: "Turning models into products people love — streaming interfaces, agent workflows, retrieval pipelines and evaluation tooling.",
-    items: ["LLM product design", "RAG pipelines", "Agent orchestration", "Evals & observability"],
+    title: "Systems & Infrastructure",
+    desc: "The layer beneath the interface: services that route, schedule and observe real workloads without getting in their own way.",
+    items: ["Rust & Go services", "GPU inference routing", "Prometheus & Grafana", "Cost telemetry"],
   },
   {
     n: "04",
-    title: "Technical Leadership",
-    desc: "Embedded with founding teams and scaling orgs to set direction, raise the bar and mentor engineers toward ownership.",
-    items: ["Architecture reviews", "Team mentoring", "Hiring & process", "Fractional CTO"],
+    title: "Privacy & Verification",
+    desc: "Building systems that can show their work — cryptographic handling, audit trails and adversarial checks that fail closed.",
+    items: ["Privacy proxies", "Adversarial test suites", "Evidence gates", "Hash-chained audits"],
   },
 ];
 
 export const experience = [
   {
-    period: "2023 — Now",
-    role: "Principal Design Engineer",
-    company: "Vercel-scale Studio",
-    desc: "Leading the interface platform for a 40-person product org. Built the motion system and cut bundle size by 61%.",
+    period: "Now",
+    role: "Independent builder",
+    company: "Open source · GitHub",
+    desc: "A steady stream of public projects — health records, hybrid AI, privacy infrastructure and GPU tooling — shipped in the open.",
   },
   {
-    period: "2020 — 2023",
-    role: "Senior Frontend Engineer",
-    company: "Stripe-like Fintech",
-    desc: "Shipped the checkout experience handling $2B+ annually. Introduced visual regression testing across 14 teams.",
+    period: "2026",
+    role: "Track 1B contributor",
+    company: "Hack Apertus · Swiss Voices",
+    desc: "BM25 retrieval lifted Apertus 8B from 51.1% to 86.7% on a held-out 90-question Swiss knowledge benchmark.",
   },
   {
-    period: "2018 — 2020",
-    role: "Full-stack Developer",
-    company: "Northwind Digital",
-    desc: "Delivered 20+ client products for brands across retail, media and health. Grew into tech lead within 14 months.",
+    period: "2025",
+    role: "Finalist",
+    company: "ISRO Bharatiya Antariksh Hackathon",
+    desc: "Lunalens — lunar boulder and landslide detection aimed at safer landing-site selection.",
   },
   {
-    period: "2016 — 2018",
-    role: "Freelance Developer",
-    company: "Independent",
-    desc: "Started the craft on my own — building websites, plugins and tools for early-stage founders around the world.",
-  },
-];
-
-export const testimonials = [
-  {
-    quote:
-      "Alex is the rare engineer who sweats the pixels and the p99 latency in equal measure. Our product feels like it was built by a team of fifty.",
-    name: "Maya Chen",
-    role: "CEO, Lumen Labs",
-  },
-  {
-    quote:
-      "We went from a rough prototype to the App Store feature in eleven weeks. The craft, the communication, the speed — unmatched.",
-    name: "Jonas Weber",
-    role: "Head of Product, Orbit",
-  },
-  {
-    quote:
-      "Working with Alex raised the bar for our entire engineering org. Every pull request was a masterclass in taste.",
-    name: "Priya Nair",
-    role: "VP Engineering, Sage",
+    period: "Always",
+    role: "Lifelong learner",
+    company: "Full-stack · AI/ML",
+    desc: "Ten languages across 60-plus public repositories, driven by curiosity more than by a job title.",
   },
 ];
 
 export const awards = [
-  { name: "Awwwards", detail: "Site of the Day ×3" },
-  { name: "CSS Design Awards", detail: "Best Innovation" },
-  { name: "FWA", detail: "Of the Day ×2" },
-  { name: "Webby Honoree", detail: "Best Visual Design" },
+  { name: "Hack Apertus", detail: "Track 1B · Swiss Voices" },
+  { name: "ISRO BAH 2025", detail: "Finalist · Lunalens" },
 ];

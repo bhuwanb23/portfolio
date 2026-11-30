@@ -17,7 +17,7 @@ export default function Experience() {
             <span className="label !text-fg">Journey</span>
           </div>
           <SplitReveal
-            text="Eight years, | *a few* good places."
+            text="A journey built | *in the open.*"
             className="font-display text-[clamp(2.8rem,8vw,8rem)] font-semibold leading-[0.92] tracking-[-0.05em] [&_.serif-i]:text-[1.06em]"
           />
         </div>

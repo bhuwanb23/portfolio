@@ -4,8 +4,8 @@ import SplitReveal from "./ui/SplitReveal";
 import Magnetic from "./ui/Magnetic";
 import { profile } from "../data";
 
-const budgets = ["< $10k", "$10–25k", "$25–60k", "$60k+"];
-const topics = ["Web app", "Mobile app", "AI product", "Design system", "Something else"];
+const timelines = ["Now", "This month", "This quarter", "Someday"];
+const topics = ["Web app", "AI / RAG", "Systems / infra", "Privacy / security", "Something else"];
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -20,7 +20,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [budget, setBudget] = useState(1);
   const [picked, setPicked] = useState<number[]>([0]);
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, setState] = useState<"idle" | "sent">("idle");
 
   const copy = async () => {
     try {
@@ -32,10 +32,28 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setState("sending");
-    setTimeout(() => setState("sent"), 1600);
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const details = String(data.get("details") ?? "").trim();
+    const interest = picked.map((i) => topics[i]).join(", ");
+
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Interested in: ${interest}`,
+      `Timeline: ${timelines[budget]}`,
+      "",
+      details,
+    ].join("\n");
+
+    window.location.href =
+      `mailto:${profile.email}` +
+      `?subject=${encodeURIComponent(`Portfolio inquiry — ${interest || "Project"}`)}` +
+      `&body=${encodeURIComponent(body)}`;
+    setState("sent");
   };
 
   return (
@@ -53,7 +71,7 @@ export default function Contact() {
         <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-md text-lg leading-relaxed text-muted">
-              Have a product in mind, a team to level up, or just want to say hello? I take on a handful of projects each quarter — tell me about yours.
+              Have a problem worth solving, a project to collaborate on, or just want to say hello? Tell me what you’re building and where I can help.
             </p>
 
             <div className="mt-10">
@@ -129,21 +147,21 @@ export default function Contact() {
 
                     <div className="grid gap-9 md:grid-cols-2">
                       <Field label="Your name">
-                        <input required placeholder="Jane Cooper" className="mt-2 w-full bg-transparent text-lg outline-none placeholder:text-muted/50" />
+                        <input name="name" required placeholder="Jane Cooper" className="mt-2 w-full bg-transparent text-lg outline-none placeholder:text-muted/50" />
                       </Field>
                       <Field label="Email">
-                        <input required type="email" placeholder="jane@company.com" className="mt-2 w-full bg-transparent text-lg outline-none placeholder:text-muted/50" />
+                        <input name="email" required type="email" placeholder="jane@company.com" className="mt-2 w-full bg-transparent text-lg outline-none placeholder:text-muted/50" />
                       </Field>
                     </div>
 
                     <Field label="Project details">
-                      <textarea required rows={3} placeholder="Goals, timeline, anything that helps…" className="mt-2 w-full resize-none bg-transparent text-lg outline-none placeholder:text-muted/50" />
+                      <textarea name="details" required rows={3} placeholder="Goals, timeline, anything that helps…" className="mt-2 w-full resize-none bg-transparent text-lg outline-none placeholder:text-muted/50" />
                     </Field>
 
                     <div>
-                      <p className="label mb-3">Budget</p>
+                      <p className="label mb-3">Timeline</p>
                       <div className="relative grid grid-cols-2 rounded-2xl border border-line-strong p-1 sm:grid-cols-4">
-                        {budgets.map((b, i) => (
+                        {timelines.map((b, i) => (
                           <button
                             type="button"
                             key={b}
@@ -161,21 +179,16 @@ export default function Contact() {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-5 pt-2">
-                      <p className="max-w-[16rem] text-sm text-muted">Typically replies within 24 hours. No spam, ever.</p>
+                      <p className="max-w-[16rem] text-sm text-muted">Opens your email app with everything filled in — just hit send.</p>
                       <Magnetic>
                         <button
                           type="submit"
-                          disabled={state === "sending"}
                           data-hover
-                          className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-fg py-2 pl-8 pr-2 text-[1rem] font-semibold text-bg disabled:opacity-80"
+                          className="group relative flex items-center gap-3 overflow-hidden rounded-full bg-fg py-2 pl-8 pr-2 text-[1rem] font-semibold text-bg"
                         >
-                          {state === "sending" ? "Sending" : "Send message"}
+                          Open email draft
                           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink">
-                            {state === "sending" ? (
-                              <span className="h-5 w-5 animate-spin rounded-full border-2 border-accent-ink/30 border-t-accent-ink" />
-                            ) : (
-                              <span className="transition-transform duration-500 group-hover:-rotate-45">→</span>
-                            )}
+                            <span className="transition-transform duration-500 group-hover:-rotate-45">→</span>
                           </span>
                         </button>
                       </Magnetic>
@@ -194,9 +207,9 @@ export default function Contact() {
                       <motion.path d="M30 49l12 12 24-26" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.7, duration: 0.6 }} />
                     </motion.svg>
                     <h3 className="font-display mt-8 text-4xl font-semibold tracking-[-0.04em] md:text-5xl">
-                      Message <span className="serif-i text-[1.08em] text-accent">received.</span>
+                      Draft <span className="serif-i text-[1.08em] text-accent">ready.</span>
                     </h3>
-                    <p className="mt-4 max-w-sm text-muted">Thank you — I’ll get back to you personally within 24 hours.</p>
+                    <p className="mt-4 max-w-sm text-muted">Your email app should have opened with the message filled in — hit send there and I’ll take it from there.</p>
                     <button onClick={() => setState("idle")} data-hover className="mt-8 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold transition-colors hover:bg-fg hover:text-bg">
                       Send another
                     </button>
